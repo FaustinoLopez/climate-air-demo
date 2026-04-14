@@ -7,7 +7,7 @@
       name="description"
       content="Climate Air Solutions HVAC website demo foundation."
     />
-    <title>Climate Air Solutions</title>
+    <title>Climate Air Solutions LLC</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
@@ -19,7 +19,7 @@
         <a class="brand" href="#" aria-label="Climate Air Solutions home">
           <span class="brand__mark" aria-hidden="true">
             <img
-              class="brand__logo"
+              class="brand__logo logo--header"
               src="assets/climate-air-solutions-logo.png"
               alt=""
             />
@@ -57,7 +57,7 @@
             <li><a class="site-nav__link" href="#contact">Contact</a></li>
           </ul>
           <a class="button button--primary site-nav__cta" href="#contact">
-            Get Free Estimate
+            Request Quote
           </a>
         </nav>
       </div>
@@ -89,11 +89,21 @@
 
           <div class="hero__visual card" aria-hidden="true">
             <div class="hero-visual__badge">
-              <span class="hero-visual__kicker">24/7 Support</span>
+              <span class="hero-visual__kicker">Real project work</span>
               <strong>Precision comfort, without the wait.</strong>
             </div>
 
             <div class="hero-visual__art">
+              <img
+                class="hero-visual__photo"
+                src="assets/hero-work-photo.jpg"
+                alt=""
+              />
+              <span class="hero-visual__overlay"></span>
+              <div class="hero-visual__caption">
+                <span class="hero-visual__caption-kicker">Real service work</span>
+                <strong>Clean ductwork repair</strong>
+              </div>
               <span class="hero-visual__wave hero-visual__wave--one"></span>
               <span class="hero-visual__wave hero-visual__wave--two"></span>
               <span class="hero-visual__wave hero-visual__wave--three"></span>
@@ -264,7 +274,7 @@
           <div class="about-section__visual card">
             <figure class="logo-showcase">
               <img
-                class="logo-showcase__image"
+                class="logo-showcase__image logo--feature"
                 src="assets/climate-air-solutions-logo.png"
                 alt="Climate Air Solutions logo"
               />
@@ -283,60 +293,17 @@
             <span class="badge">Reviews</span>
             <h2>Real-world service that earns repeat calls.</h2>
             <p>
-              A few words from customers who wanted a fast answer, a fair
-              price, and a team that treated their space with care.
+              Based on Google Reviews from customers who wanted a fast answer,
+              fair pricing, and a team that treated their space with care.
             </p>
           </div>
 
-          <div class="reviews-grid">
-            <article class="review-card card">
-              <div class="review-card__top">
-                <div>
-                  <h3>Daniel M.</h3>
-                  <span>Round Rock, TX</span>
-                </div>
-                <div class="review-card__rating" aria-label="5 out of 5 stars">
-                  &starf;&starf;&starf;&starf;&starf;
-                </div>
-              </div>
-              <p>
-                They came out the same day, explained the issue clearly, and
-                had our AC running again without pushing anything we did not
-                need.
-              </p>
-            </article>
+          <div class="reviews-section__trust">
+            <span class="reviews-section__trust-label">Based on Google Reviews</span>
+            <strong>5.0 Google Reviews</strong>
+          </div>
 
-            <article class="review-card card">
-              <div class="review-card__top">
-                <div>
-                  <h3>Monica R.</h3>
-                  <span>Georgetown, TX</span>
-                </div>
-                <div class="review-card__rating" aria-label="5 out of 5 stars">
-                  &starf;&starf;&starf;&starf;&starf;
-                </div>
-              </div>
-              <p>
-                The estimate was fair, the technicians were respectful, and the
-                whole experience felt organized from start to finish.
-              </p>
-            </article>
-
-            <article class="review-card card">
-              <div class="review-card__top">
-                <div>
-                  <h3>Erica T.</h3>
-                  <span>Cedar Park, TX</span>
-                </div>
-                <div class="review-card__rating" aria-label="5 out of 5 stars">
-                  &starf;&starf;&starf;&starf;&starf;
-                </div>
-              </div>
-              <p>
-                We call them for maintenance now because the service has been
-                dependable, professional, and easy to schedule.
-              </p>
-            </article>
+          <div class="reviews-grid" data-reviews-grid>
           </div>
         </div>
       </section>
@@ -422,11 +389,11 @@
                 <ul class="contact-info__list">
                   <li>
                     <span>Phone</span>
-                    <a href="tel:+10000000000">(000) 000-0000</a>
+                    <a href="tel:+10000000000">(281) 865-4666</a>
                   </li>
                   <li>
                     <span>Email</span>
-                    <a href="mailto:service@climateairsolutions.com">service@climateairsolutions.com</a>
+                    <a href="mailto:service@climateairs.com">service@climateairs.com</a>
                   </li>
                   <li>
                     <span>Hours</span>
@@ -439,12 +406,15 @@
                 </ul>
               </div>
 
-              <div class="map-card card" aria-hidden="true">
-                <div class="map-card__surface">
-                  <span class="map-card__pin"></span>
-                  <p>Map placeholder</p>
-                  <strong>Future embedded map or service area graphic</strong>
-                </div>
+              <div class="map-card card">
+                <iframe
+                  class="map-card__embed"
+                  title="Climate Air Solutions location map"
+                  src="https://www.google.com/maps?q=19100+Cicerone+Ct,+New+Caney,+TX+77357&z=15&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
               </div>
             </aside>
           </div>
@@ -458,7 +428,7 @@
           <a class="brand" href="#home" aria-label="Climate Air Solutions home">
             <span class="brand__mark" aria-hidden="true">
               <img
-                class="brand__logo"
+                class="brand__logo logo--footer"
                 src="assets/climate-air-solutions-logo.png"
                 alt=""
               />
@@ -483,8 +453,11 @@
 
         <div class="site-footer__contact">
           <h3>Contact</h3>
-          <a href="tel:+10000000000">(000) 000-0000</a>
-          <a href="mailto:service@climateairsolutions.com">service@climateairsolutions.com</a>
+          <address>
+            19100 Cicerone Ct, New Caney, TX 77357
+          </address>
+          <a href="tel:+10000000000">(281) 865-4666</a>
+          <a href="mailto:service@climateairs.com">service@climateairs.com</a>
           <p>Houston, TX</p>
         </div>
       </div>

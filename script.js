@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const desktopMedia = window.matchMedia("(min-width: 48rem)");
+  let scrollFrame = null;
 
   const setMenuState = (isOpen) => {
     header.dataset.menuOpen = String(isOpen);
@@ -20,13 +21,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeMenu = () => setMenuState(false);
   const toggleMenu = () => setMenuState(header.dataset.menuOpen !== "true");
 
-  const setHeaderState = () => {
+  const updateHeaderState = () => {
     header.dataset.scrolled = String(window.scrollY > 8);
+    scrollFrame = null;
   };
 
-  setHeaderState();
+  const requestHeaderStateUpdate = () => {
+    if (scrollFrame !== null) {
+      return;
+    }
+
+    scrollFrame = window.requestAnimationFrame(updateHeaderState);
+  };
+
+  updateHeaderState();
   setMenuState(false);
-  window.addEventListener("scroll", setHeaderState, { passive: true });
+  window.addEventListener("scroll", requestHeaderStateUpdate, { passive: true });
 
   toggleButton.addEventListener("click", toggleMenu);
 
@@ -48,6 +58,12 @@ document.addEventListener("DOMContentLoaded", () => {
   desktopMedia.addEventListener("change", (event) => {
     if (event.matches) {
       closeMenu();
+    }
+  });
+
+  window.addEventListener("beforeunload", () => {
+    if (scrollFrame !== null) {
+      window.cancelAnimationFrame(scrollFrame);
     }
   });
 });

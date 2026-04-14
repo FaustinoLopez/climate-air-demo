@@ -53,7 +53,8 @@
 html {
   scroll-behavior: smooth;
   text-size-adjust: 100%;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: clamp(4.85rem, 7vw, 5.75rem);
+  scrollbar-gutter: stable both-edges;
 }
 
 body {
@@ -67,8 +68,13 @@ body {
     linear-gradient(180deg, #ffffff 0%, var(--color-bg) 100%);
   line-height: var(--line-height-body);
   overflow-x: clip;
+  overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+main section[id] {
+  scroll-margin-top: clamp(4.85rem, 7vw, 5.75rem);
 }
 
 img,
@@ -260,22 +266,23 @@ p {
     background-color var(--transition-base),
     border-color var(--transition-base),
     transform var(--transition-base);
+  will-change: transform, box-shadow, background-color;
 }
 
 .site-header[data-scrolled="true"] {
-  border-bottom-color: rgba(10, 10, 10, 0.1);
-  background: rgba(247, 248, 250, 0.96);
+  border-bottom-color: rgba(10, 10, 10, 0.08);
+  background: rgba(247, 248, 250, 0.98);
   box-shadow:
-    0 10px 28px rgba(10, 10, 10, 0.08),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.55);
+    0 12px 30px rgba(10, 10, 10, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.72);
 }
 
 .site-header__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
-  min-height: 4.75rem;
+  gap: var(--space-3);
+  min-height: 4.6rem;
   position: relative;
   z-index: 2;
 }
@@ -283,28 +290,30 @@ p {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.45rem;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
-.site-header .brand__mark {
+.brand__mark {
   display: grid;
   place-items: center;
-  width: clamp(6.9rem, 13vw, 8.1rem);
+  width: clamp(7.8rem, 13vw, 9rem);
   height: 3rem;
-  padding: 0.15rem 0.2rem;
-  border-radius: 0.72rem;
-  background: linear-gradient(180deg, rgba(10, 10, 10, 0.94), rgba(20, 20, 20, 0.98));
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  flex: 0 0 auto;
 }
 
-.site-header .brand__logo {
+.brand__logo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
-  border-radius: 0.55rem;
+  display: block;
 }
 
 .site-header .brand__text {
@@ -315,17 +324,18 @@ p {
 }
 
 .site-header .brand__text strong {
-  font-size: 0.97rem;
+  font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1.02;
   white-space: nowrap;
 }
 
 .site-header__actions {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
+  flex: 0 0 auto;
 }
 
 .site-nav {
@@ -336,7 +346,7 @@ p {
 
 .site-nav__list {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.15rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -346,8 +356,8 @@ p {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0.25rem 0;
-  color: var(--color-text-muted);
+  padding: 0.2rem 0;
+  color: rgba(26, 26, 26, 0.8);
   font-size: 0.95rem;
   font-weight: 600;
   transition:
@@ -357,7 +367,7 @@ p {
 
 .site-nav__link:hover {
   color: var(--color-black);
-  transform: translateY(-1px);
+  transform: translateY(-0.5px);
 }
 
 .site-nav__cta {
@@ -368,19 +378,20 @@ p {
   max-height: 0;
   overflow: hidden;
   border-top: 1px solid transparent;
-  background: rgba(247, 248, 250, 0.98);
+  background: rgba(247, 248, 250, 0.96);
   transition:
     max-height var(--transition-slow),
     border-color var(--transition-base);
+  contain: layout paint;
 }
 
 .site-header[data-menu-open="true"] .site-header__panel {
   max-height: 22rem;
-  border-top-color: rgba(10, 10, 10, 0.08);
+  border-top-color: rgba(10, 10, 10, 0.06);
 }
 
 .site-header__panel .container {
-  padding-top: 0.25rem;
+  padding-top: 0.15rem;
 }
 
 .menu-toggle {
@@ -970,7 +981,7 @@ p {
 .logo-showcase {
   display: grid;
   gap: 0.85rem;
-  width: min(100%, 28rem);
+  width: min(100%, 35rem);
   margin: 0;
 }
 
@@ -980,8 +991,8 @@ p {
   height: 8rem;
   object-fit: cover;
   object-position: center center;
-  border-radius: 1rem;
-  background: linear-gradient(180deg, rgba(10, 10, 10, 0.96), rgba(18, 18, 18, 0.98));
+  border-radius: 0rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(18, 18, 18, 0.98));
   box-shadow: var(--shadow-lg);
 }
 
@@ -990,7 +1001,7 @@ p {
   flex-direction: column;
   gap: 0.2rem;
   padding: 0.9rem 1rem;
-  border: 1px solid rgba(10, 10, 10, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
   background: rgba(255, 255, 255, 0.92);
   box-shadow: var(--shadow-sm);
@@ -1006,7 +1017,7 @@ p {
 
 .logo-showcase__caption strong {
   color: var(--color-black);
-  font-size: 0.95rem;
+  font-size: 1.95rem;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -1359,7 +1370,7 @@ p {
   gap: var(--space-4);
   margin-top: var(--space-6);
   padding-top: var(--space-4);
-  border-top: 1px solid rgba(10, 10, 10, 0.08);
+  border-top: 1px solid rgba(118, 161, 9, 0.08);
 }
 
 .site-footer__bottom p {
@@ -1390,14 +1401,14 @@ p {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-5);
+    gap: var(--space-4);
     padding-block: 0;
   }
 
   .site-nav__list {
     display: flex;
     align-items: center;
-    gap: var(--space-5);
+    gap: var(--space-4);
   }
 
   .site-nav__cta {
@@ -1407,6 +1418,15 @@ p {
   .site-nav__link {
     padding: 0;
     min-height: auto;
+  }
+
+  .site-header .brand__mark {
+    width: clamp(8rem, 11vw, 9.25rem);
+    height: 3rem;
+  }
+
+  .site-header .brand__text strong {
+    font-size: 0.98rem;
   }
 
   .hero {
@@ -1564,5 +1584,20 @@ p {
   .site-footer__bottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
